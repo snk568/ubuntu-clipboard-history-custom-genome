@@ -18,8 +18,13 @@ const PREVIEW_LINES = 3;
 const PREVIEW_CHARS = 48;
 const PASTE_DELAY_MS = 120;        // let focus return to the app before sending Ctrl+V
 const SAVE_DELAY_MS = 400;
+// Terminals paste with Ctrl+Shift+V; Ctrl+V reaches the shell as a literal ^V.
 const TERMINALS = ['gnome-terminal', 'org.gnome.console', 'kgx', 'ptyxis', 'tilix', 'terminator',
     'kitty', 'alacritty', 'wezterm', 'foot', 'konsole', 'xterm', 'urxvt', 'blackbox', 'guake', 'tilda'];
+// Editors with a built-in terminal share one window class, so we can't tell the
+// editor from the terminal. Shift+Insert pastes in both: the editor pastes the
+// clipboard, the terminal pastes the primary selection (which we set too).
+const EDITORS_WITH_TERMINAL = ['code', 'code-oss', 'vscodium', 'codium', 'cursor', 'windsurf'];
 
 // ------------------------------------------------------------------ storage
 class Store {
@@ -457,6 +462,7 @@ export default class ClipboardHistoryExtension extends Extension {
 
     paste(item) {
         const text = item.text;
+        this._pasteText = text;
         this.popup?.close();
         St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);
         if (this._pasteId)
@@ -474,6 +480,7 @@ export default class ClipboardHistoryExtension extends Extension {
             return;  // nowhere to paste; the item is on the clipboard anyway
         const wmClass = (win.get_wm_class() || '').toLowerCase();
         const terminal = TERMINALS.some(t => wmClass.includes(t));
+        const editor = EDITORS_WITH_TERMINAL.includes(wmClass);
         if (!this._vkbd) {
             this._vkbd = Clutter.get_default_backend().get_default_seat()
                 .create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
@@ -481,6 +488,14 @@ export default class ClipboardHistoryExtension extends Extension {
         let t = GLib.get_monotonic_time();
         const key = (sym, state) => this._vkbd.notify_keyval(t++, sym, state);
         const {PRESSED, RELEASED} = Clutter.KeyState;
+        if (editor) {
+            St.Clipboard.get_default().set_text(St.ClipboardType.PRIMARY, this._pasteText ?? '');
+            key(Clutter.KEY_Shift_L, PRESSED);
+            key(Clutter.KEY_Insert, PRESSED);
+            key(Clutter.KEY_Insert, RELEASED);
+            key(Clutter.KEY_Shift_L, RELEASED);
+            return;
+        }
         key(Clutter.KEY_Control_L, PRESSED);
         if (terminal)
             key(Clutter.KEY_Shift_L, PRESSED);
