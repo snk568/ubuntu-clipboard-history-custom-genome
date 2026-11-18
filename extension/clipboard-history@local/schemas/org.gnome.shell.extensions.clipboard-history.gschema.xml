@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.clipboard-history"
+          path="/org/gnome/shell/extensions/clipboard-history/">
+    <key name="toggle-history" type="as">
+      <default><![CDATA[['<Super>v']]]></default>
+      <summary>Shortcut that opens the clipboard history</summary>
+    </key>
+    <key name="max-items" type="i">
+      <default>50</default>
+      <summary>How many unpinned items to keep</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,97 @@
+/* Clipboard History: a compact dark panel that sits next to the pointer. */
+
+.ch-popup {
+  width: 400px;
+  padding: 10px;
+  border-radius: 12px;
+  background-color: rgba(32, 32, 34, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  color: #ececec;
+  font-size: 10.5pt;
+}
+
+.ch-header {
+  padding: 2px 4px 8px 4px;
+  spacing: 8px;
+}
+
+.ch-title {
+  font-weight: bold;
+  font-size: 11pt;
+}
+
+.ch-clear {
+  padding: 3px 10px;
+  border-radius: 6px;
+  color: #c8c8c8;
+  font-size: 9.5pt;
+}
+.ch-clear:hover { background-color: rgba(255, 255, 255, 0.08); color: #ffffff; }
+
+.ch-search {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #ececec;
+  caret-color: #ececec;
+  selected-color: #ffffff;
+  selection-background-color: #3584e4;
+}
+.ch-search:focus { border-color: rgba(120, 174, 237, 0.7); }
+
+.ch-scroll {
+  max-height: 420px;
+}
+
+.ch-list {
+  spacing: 4px;
+}
+
+.ch-row {
+  padding: 8px 6px 8px 10px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid transparent;
+  spacing: 6px;
+}
+.ch-row:selected {
+  background-color: rgba(120, 174, 237, 0.16);
+  border-color: rgba(120, 174, 237, 0.55);
+}
+
+.ch-text {
+  color: #e6e6e6;
+  font-family: monospace;
+  font-size: 9.5pt;
+}
+
+.ch-meta {
+  color: #8f8f8f;
+  font-size: 8.5pt;
+  padding-top: 3px;
+}
+
+.ch-icon-button {
+  padding: 4px;
+  border-radius: 6px;
+  color: #9a9a9a;
+}
+.ch-icon-button:hover { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
+.ch-icon-button.ch-pinned { color: #78aeed; }
+
+.ch-icon { icon-size: 14px; }
+
+.ch-empty {
+  padding: 26px 12px;
+  color: #9a9a9a;
+  text-align: center;
+}
+
+.ch-footer {
+  padding: 8px 4px 0 4px;
+  color: #8a8a8a;
+  font-size: 8.5pt;
+}

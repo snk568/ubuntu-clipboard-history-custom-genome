@@ -1,0 +1,8 @@
+{
+  "uuid": "clipboard-history@local",
+  "name": "Clipboard History",
+  "description": "Windows-style clipboard history. Press Super+V to see what you copied, pin snippets, and paste any of them.",
+  "shell-version": ["45", "46", "47", "48", "49"],
+  "settings-schema": "org.gnome.shell.extensions.clipboard-history",
+  "version": 1
+}
